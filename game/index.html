@@ -3,16 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
+<title>Twin Pictures — Spot the Difference</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(1200px 600px at 50% 30%, #1d2c4d 0%, #0b1220 70%);
+    display: grid; place-items: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+  /* The playfield is a fixed 1280x480 stage, letterboxed to fit the window
+     while keeping its aspect ratio, so clicks map cleanly at any size. */
+  #game {
+    width: min(100vw, calc(100vh * 1280 / 480));
+    aspect-ratio: 1280 / 480;
+    display: block;
+    touch-action: manipulation;
+    cursor: crosshair;
+    border-radius: 6px;
+  }
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
+<canvas id="game" width="1280" height="480"
+  aria-label="Twin Pictures: two near-identical pictures side by side. Click either picture where they differ to ring each difference before time runs out."></canvas>
 <p id="status" role="status" aria-live="polite"></p>
 <script type="module" src="./src/main.js"></script>
 </body>
